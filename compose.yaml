@@ -1,0 +1,26 @@
+# 로컬 개발용 PostgreSQL. 접속 정보는 루트 .env에서 읽는다 (.env.example 참고)
+#   시작: docker compose up -d
+#   중지: docker compose down        (데이터 유지)
+#   초기화: docker compose down -v   (데이터 삭제)
+name: hwirik
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${DB_NAME:?.env 파일에 값이 필요합니다}
+      POSTGRES_USER: ${DB_USERNAME:?.env 파일에 값이 필요합니다}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?.env 파일에 값이 필요합니다}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      # PostgreSQL 18 이미지부터 /var/lib/postgresql/data가 아니라 상위 경로에 마운트한다
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
