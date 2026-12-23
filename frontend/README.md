@@ -1,3 +1,3 @@
 # frontend
 
-프레임워크 미정
+Next.js, TypeScript, Tailwind CSS (준비 중)

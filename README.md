@@ -3,7 +3,7 @@
 종이비행기를 날리는 서비스
 
 - `backend/`: Java 25, Spring Boot 4.2, PostgreSQL 18
-- `frontend/`: 프레임워크 미정
+- `frontend/`: Next.js, TypeScript, Tailwind CSS (준비 중)
 
 ## 필요한 도구
 
