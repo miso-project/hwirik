@@ -38,4 +38,9 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+	testLogging {
+		// 콘솔과 Stop hook 출력만 보고도 실패 원인을 알 수 있게 한다
+		exceptionFormat = 'full'
+		showStackTraces = false
+	}
 }
