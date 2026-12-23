@@ -1,0 +1,8 @@
+# macOS와 Windows에서 줄바꿈을 LF로 통일한다
+* text=auto eol=lf
+
+gradlew text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.jar binary

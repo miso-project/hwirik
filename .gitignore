@@ -1,0 +1,39 @@
+# 환경 변수와 비밀 값
+.env
+.env.*
+!.env.example
+
+# Java / Gradle
+*.class
+*.log
+hs_err_pid*
+.gradle/
+build/
+!**/src/**/build/
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+!**/src/**/out/
+
+# VS Code
+.vscode/
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# 개인 로컬 설정
+.claude/settings.local.json
+mise.local.toml
