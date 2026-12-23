@@ -8,13 +8,20 @@ Java 25, Spring Boot 4.2, Gradle(Groovy DSL), Spring Data JPA, PostgreSQL 18
 
 - 빌드와 테스트: `./gradlew build`
 - 테스트만: `./gradlew test`
+- 실행: `./gradlew bootRun --args='--spring.profiles.active=local'` (로컬 DB 필요)
 
-테스트는 Testcontainers를 쓰므로 Docker가 켜져 있어야 한다.
+테스트는 Testcontainers를 쓰므로 Docker가 켜져 있어야 한다. DB가 필요한 테스트는 `@ActiveProfiles("test")`와 `@Import(TestcontainersConfiguration.class)`를 붙인다.
 
 ## 패키지
 
 - 루트는 `com.hwirik`이고 기능별로 나눈다. 공통 코드는 `global`에 둔다.
 - 빈 기능 패키지를 미리 만들지 않는다.
+
+## 예외 응답
+
+- 모든 오류는 `ProblemDetail`로 응답한다. 처리는 `global/error/GlobalExceptionHandler`에 모은다.
+- 검증 실패는 `errors: [{field, message}]`를 포함한다.
+- 내부 예외 메시지와 스택 트레이스를 응답에 넣지 않는다. `ResponseStatusException`의 reason은 응답에 그대로 나간다.
 
 ## DB
 
