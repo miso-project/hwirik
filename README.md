@@ -3,7 +3,7 @@
 종이비행기를 날리는 서비스
 
 - `backend/`: Java 25, Spring Boot 4.2, PostgreSQL 18
-- `frontend/`: Next.js, TypeScript, Tailwind CSS (준비 중)
+- `frontend/`: Next.js 16(App Router), TypeScript, Tailwind CSS 4
 
 ## 필요한 도구
 
@@ -11,7 +11,7 @@
 | --- | --- |
 | JDK 25 | 백엔드 빌드와 실행 |
 | Docker (Compose 포함) | 로컬 DB, 테스트용 DB |
-| Node 24 | Claude Code Stop hook (`scripts/verify.mjs`) |
+| Node 24 | 프론트엔드, Claude Code Stop hook (`scripts/verify.mjs`) |
 
 [mise](https://mise.jdx.dev)를 쓰면 레포 루트에서 `mise install`로 JDK와 Node를 한 번에 설치할 수 있다. 쓰지 않으면 직접 설치하고, `java -version`이 25로 나오는지 확인한다.
 
@@ -41,7 +41,7 @@ Copy-Item .env.example .env
 docker compose up -d --wait
 ```
 
-### 3. 앱 실행
+### 3. 백엔드 실행
 
 macOS
 
@@ -63,7 +63,21 @@ IDE에서 실행할 때는 `HwirikApplication`의 활성 프로필을 `local`로
 
 마이그레이션 파일이 아직 없어서 `No migrations found` 경고가 나오는데, 정상이다.
 
+### 4. 프론트엔드 실행 (macOS, Windows 공통)
+
+새 터미널을 열고 레포 루트에서 실행한다.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+<http://localhost:3000>에서 화면을 본다. `/api/...` 요청은 개발 서버가 `http://localhost:8080`으로 넘긴다.
+
 ## 테스트
+
+### 백엔드
 
 Docker가 켜져 있어야 한다. 테스트는 별도의 임시 DB를 쓰므로 로컬 DB와 `.env`는 필요 없다.
 
@@ -79,6 +93,15 @@ Windows (PowerShell)
 ```powershell
 cd backend
 .\gradlew.bat build
+```
+
+### 프론트엔드 (macOS, Windows 공통)
+
+```bash
+cd frontend
+npm run lint
+npm test
+npm run build
 ```
 
 ## 로컬 DB
