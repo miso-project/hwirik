@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* 시간대별 색. <html data-time>은 lib/time-of-day.ts가 정한다. */
+:root {
+  --base: #fcfbf7;
+  --surface: #f1eee6;
+  --ink: #1e1e1e;
+  --muted: #5c5648;
+}
+
+:root[data-time="sunset"] {
+  --base: #fcf3ef;
+  --surface: #f5e6df;
+  --muted: #6a5650;
+}
+
+:root[data-time="night"] {
+  --base: #eceff8;
+  --surface: #dce1f1;
+  --muted: #565b6e;
+}
+
+@theme inline {
+  --font-sans: var(--font-pretendard), system-ui, sans-serif;
+  --font-hand: var(--font-gaegu), cursive;
+
+  --color-base: var(--base);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+}
+
+/* 시간대와 상관없는 색 */
+@theme {
+  --color-accent: #f5d968;
+
+  --color-paper-sky-light: #c3d0f3;
+  --color-paper-sky: #a9bbec;
+  --color-paper-sky-fold: #7f95d6;
+  --color-paper-pink-light: #f8c6e3;
+  --color-paper-pink: #f3a9d3;
+  --color-paper-pink-fold: #d97db4;
+  --color-paper-butter-light: #fae89a;
+  --color-paper-butter: #f5d968;
+  --color-paper-butter-fold: #d9b93c;
+  --color-paper-olive-light: #b9c58a;
+  --color-paper-olive: #9cab63;
+  --color-paper-olive-fold: #788745;
+}
+
+@layer base {
+  body {
+    background-color: var(--base);
+    color: var(--ink);
+  }
+}
+
+/* 애니메이션을 끄고 끝난 모습을 바로 보여 준다. 끝난 모습이 남아야 하면 forwards를 쓴다. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

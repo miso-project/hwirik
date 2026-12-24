@@ -2,7 +2,24 @@
 
 Next.js(App Router), TypeScript, Tailwind CSS
 
-아직 프로젝트를 만들지 않았다. 만들면 이 아래에 실행·빌드·린트·테스트 명령을 적는다. `scripts/verify.mjs`는 `package.json`이 생기면 프론트엔드도 검사한다.
+Next.js 코드를 쓰기 전에 `AGENTS.md`를 따른다. 이 파일은 `next dev`가 관리하므로 직접 고치지 않는다.
+
+## 명령
+
+`frontend/`에서 실행한다.
+
+- 설치: `npm ci`
+- 실행: `npm run dev` (API를 부르려면 백엔드도 실행)
+- 린트: `npm run lint`
+- 테스트: `npm test`
+- 빌드와 타입 검사: `npm run build` (Gaegu를 Google Fonts에서 받으므로 인터넷 필요)
+
+## 구조
+
+- `src/app`: 라우트, 레이아웃, 전역 스타일
+- `src/lib`: 화면이 아닌 공통 코드. API는 `lib/api.ts`의 `api()`로 부르고, 실패는 `ApiError`로 받는다.
+- 테스트는 대상 파일 옆에 `*.test.ts`로 두고 Node 내장 테스트 러너를 쓴다. 테스트에서 불러오는 파일은 `@/` 대신 `.ts`까지 적은 상대 경로로 import한다.
+- 빈 폴더를 미리 만들지 않는다.
 
 ## 역할
 
@@ -28,7 +45,7 @@ Next.js(App Router), TypeScript, Tailwind CSS
 
 ## 색
 
-색은 CSS 변수로 두고 시간대에 따라 값만 바꾼다. 컴포넌트에 색 값을 직접 적지 않는다.
+색은 CSS 변수로 두고 시간대에 따라 값만 바꾼다. 컴포넌트에 색 값을 직접 적지 않는다. 값은 `src/app/globals.css`에 있고 `bg-base`, `bg-surface`, `text-ink`, `text-muted`, `bg-accent`, `bg-paper-sky` 같은 클래스로 쓴다.
 
 시간대: 낮 06~17시, 노을 17~20시, 밤 20~06시
 
@@ -40,8 +57,17 @@ Next.js(App Router), TypeScript, Tailwind CSS
 | 보조 글자 | `#5C5648` | `#6A5650` | `#565B6E` |
 
 - 비행장, 날리기, 로그인 시작 화면은 밤에만 짙은 하늘(스터디카페 기준 `#262D52`, 글자 `#F7F3E6`)을 쓴다.
-- 비행장 바탕과 그림은 장소 종류(스터디카페, 독서실, 도서관)마다 다르다. 값은 시안을 따른다.
+- 비행장 바탕과 그림은 장소 종류(스터디카페, 독서실, 도서관, 북카페)마다 다르다. 북카페 말고는 값이 시안에 있다.
 - 강조색은 `#F5D968`이다.
+
+북카페 비행장 (시안에 없어 따로 정한 값. 그림은 미정)
+
+| | 낮 | 노을 | 밤 |
+| --- | --- | --- | --- |
+| 바탕 | `#FDF8F4` | `#FBEDE5` | `#3A2A30` |
+| 큰 원 | `#FBE3D3` | `#F7CFBC` | 없음 (달) |
+| 그림 | `#F3DCCB` | `#EFCBB8` | `#4B363D` |
+| 바닥 | `#EBCDB8` | `#DDAF9A` | `#5E444A` |
 
 색종이 (밝은 면 / 기본 / 접힌 면)
 
