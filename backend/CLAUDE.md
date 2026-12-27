@@ -26,6 +26,7 @@ Java 25, Spring Boot 4.2, Gradle(Groovy DSL), Spring Data JPA, PostgreSQL 18
 ## DB
 
 - 스키마는 Flyway로만 바꾼다. 위치는 `src/main/resources/db/migration`이다.
+- 테이블과 컬럼에는 한글 코멘트를 단다(`COMMENT ON`).
 - `ddl-auto`는 `validate`로 유지한다.
 - 테스트 DB는 Testcontainers PostgreSQL만 쓴다. H2는 쓰지 않는다.
 - 절대 시각은 `timestamptz`와 `Instant`를 쓴다.

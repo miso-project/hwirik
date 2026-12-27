@@ -28,6 +28,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
 	private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+	/**
+	 * 요청 본문처럼 객체로 받은 값({@code @Valid})의 검증 실패를 처리한다. 어떤 필드가 왜 틀렸는지 {@code errors}에 담는다.
+	 */
 	@Override
 	protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
 			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
@@ -36,6 +39,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return handleExceptionInternal(ex, null, headers, status, request);
 	}
 
+	/**
+	 * 컨트롤러 메서드의 파라미터에 직접 붙인 제약({@code @Min}, {@code @NotBlank} 등)의 검증 실패를 처리한다.
+	 */
 	@Override
 	protected ResponseEntity<Object> handleHandlerMethodValidationException(HandlerMethodValidationException ex,
 			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
@@ -49,6 +55,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return handleExceptionInternal(ex, null, headers, status, request);
 	}
 
+	/**
+	 * 다른 곳에서 처리하지 않은 모든 예외를 500으로 응답한다. 내부 정보가 새지 않도록 고정된 문구만 내보낸다.
+	 */
 	@ExceptionHandler(Exception.class)
 	ResponseEntity<Object> handleUnexpected(Exception ex, WebRequest request) {
 		HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
@@ -56,6 +65,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return handleExceptionInternal(ex, body, new HttpHeaders(), status, request);
 	}
 
+	/**
+	 * 이 클래스와 부모 클래스의 예외 처리가 마지막에 거치는 공통 지점이다. 5xx일 때만 원인을 로그로 남긴다.
+	 */
 	@Override
 	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body, HttpHeaders headers,
 			HttpStatusCode status, WebRequest request) {
@@ -65,6 +77,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return super.handleExceptionInternal(ex, body, headers, status, request);
 	}
 
+	/**
+	 * 파라미터 검증 오류를 응답 형식으로 바꾼다. 객체 안의 필드 오류가 아니면 파라미터 이름을 {@code field}로 쓴다.
+	 */
 	private ValidationError toValidationError(ParameterValidationResult result, MessageSourceResolvable error) {
 		if (error instanceof ObjectError objectError) {
 			return toValidationError(objectError);
@@ -72,6 +87,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return new ValidationError(result.getMethodParameter().getParameterName(), error.getDefaultMessage());
 	}
 
+	/**
+	 * 객체 검증 오류를 응답 형식으로 바꾼다. 특정 필드의 오류가 아니면 객체 이름을 {@code field}로 쓴다.
+	 */
 	private ValidationError toValidationError(ObjectError error) {
 		if (error instanceof FieldError fieldError) {
 			// 타입 변환 실패의 기본 메시지에는 내부 클래스명이 들어 있어 그대로 내보내지 않는다.
@@ -81,6 +99,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return new ValidationError(error.getObjectName(), error.getDefaultMessage());
 	}
 
+	/**
+	 * 응답의 {@code errors}에 들어가는 항목 하나.
+	 */
 	record ValidationError(String field, String message) {
 	}
 

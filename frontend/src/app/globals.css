@@ -6,19 +6,184 @@
   --surface: #f1eee6;
   --ink: #1e1e1e;
   --muted: #5c5648;
+  --circle: #fbf3d9;
+  --wave: #ecf0fa;
+  --trail: #c9b98f;
+  --dock: #1e1e1e;
 }
 
 :root[data-time="sunset"] {
   --base: #fcf3ef;
   --surface: #f5e6df;
   --muted: #6a5650;
+  --circle: #fae6e4;
+  --wave: #faf2dc;
 }
 
 :root[data-time="night"] {
   --base: #eceff8;
   --surface: #dce1f1;
   --muted: #565b6e;
+  --circle: #dee3f3;
+  --wave: #e0e0f2;
 }
+
+/*
+ * 장소 종류별 색. data-place를 단 요소 안에서만 바탕, 글자, 그림 색이 바뀐다.
+ * data-sky를 함께 달면 밤에 짙은 하늘이 된다(비행장, 날리기, 로그인 시작).
+ */
+[data-place="study-cafe"] {
+  --base: #fcfbf7;
+  --surface: #f1eee6;
+  --muted: #5c5648;
+  --circle: #fbf3d9;
+  --art: #e9ddc0;
+  --art-soft: #f3ead3;
+  --floor: #f3ead3;
+}
+[data-place="reading-room"] {
+  --base: #f9f8fd;
+  --surface: #ece9f5;
+  --muted: #585468;
+  --circle: #ece8f8;
+  --art: #dad3ee;
+  --art-soft: #e8e3f5;
+  --floor: #dad3ee;
+}
+[data-place="library"] {
+  --base: #f8fbf6;
+  --surface: #e9f0e4;
+  --muted: #4f5b49;
+  --circle: #e5f0de;
+  --art: #cdddc2;
+  --art-soft: #dfebd7;
+  --floor: #cdddc2;
+}
+[data-place="book-cafe"] {
+  --base: #fdf8f4;
+  --surface: #f3dccb;
+  --muted: #5c5648;
+  --circle: #fbe3d3;
+  --art: #f3dccb;
+  --art-soft: #f3dccb;
+  --floor: #ebcdb8;
+}
+
+:root[data-time="sunset"] [data-place="study-cafe"] {
+  --base: #fdf1e9;
+  --surface: #f7e3d6;
+  --muted: #6a5650;
+  --circle: #fbd9c4;
+  --art: #eecdb8;
+  --art-soft: #f8e0d0;
+  --floor: #f8e0d0;
+}
+:root[data-time="sunset"] [data-place="reading-room"] {
+  --base: #fbf0f4;
+  --surface: #f5e1e8;
+  --muted: #6a525c;
+  --circle: #f8d3dc;
+  --art: #e8c8d5;
+  --art-soft: #f4dde6;
+  --floor: #e8c8d5;
+}
+:root[data-time="sunset"] [data-place="library"] {
+  --base: #fdf4e6;
+  --surface: #f5e9d2;
+  --muted: #665a41;
+  --circle: #fbddb0;
+  --art: #e5d3ac;
+  --art-soft: #f3e6c9;
+  --floor: #e5d3ac;
+}
+:root[data-time="sunset"] [data-place="book-cafe"] {
+  --base: #fbede5;
+  --surface: #efcbb8;
+  --muted: #6a5650;
+  --circle: #f7cfbc;
+  --art: #efcbb8;
+  --art-soft: #efcbb8;
+  --floor: #ddaf9a;
+}
+
+:root[data-time="night"] [data-place="study-cafe"] {
+  --base: #f4f5fb;
+  --surface: #dce1f1;
+  --muted: #565b6e;
+  --circle: #dee3f3;
+  --art: #cdd4ea;
+  --art-soft: #e1e5f3;
+  --floor: #e1e5f3;
+}
+:root[data-time="night"] [data-place="reading-room"] {
+  --base: #f5f3fb;
+  --surface: #dce1f1;
+  --muted: #565b6e;
+  --circle: #dee3f3;
+  --art: #d3cce9;
+  --art-soft: #e5e0f3;
+  --floor: #d3cce9;
+}
+:root[data-time="night"] [data-place="library"] {
+  --base: #f1f5f6;
+  --surface: #dce7e8;
+  --muted: #4e5a5d;
+  --circle: #d9e5e5;
+  --art: #c6d5d9;
+  --art-soft: #dde8e8;
+  --floor: #c6d5d9;
+}
+/* 북카페의 밝은 밤 색은 시안에 없어 공통 밤 색을 쓴다. */
+:root[data-time="night"] [data-place="book-cafe"] {
+  --base: #eceff8;
+  --surface: #dce1f1;
+  --muted: #565b6e;
+  --circle: #dee3f3;
+  --art: #dce1f1;
+  --art-soft: #dce1f1;
+  --floor: #dce1f1;
+}
+
+:root[data-time="night"] [data-sky] {
+  --ink: #f7f3e6;
+  --trail: #8e97c9;
+  --dock: #12172e;
+  --lamp: #f5d968;
+}
+:root[data-time="night"] [data-sky][data-place="study-cafe"] {
+  --base: #262d52;
+  --surface: #3a4371;
+  --muted: #c9cfea;
+  --art: #3e487b;
+  --art-soft: #313862;
+  --floor: #313862;
+}
+:root[data-time="night"] [data-sky][data-place="reading-room"] {
+  --base: #2d2850;
+  --surface: #443c73;
+  --muted: #d2cbea;
+  --art: #4a427b;
+  --art-soft: #383161;
+  --floor: #4a427b;
+}
+:root[data-time="night"] [data-sky][data-place="library"] {
+  --base: #203448;
+  --surface: #345068;
+  --muted: #c3d5e2;
+  --art: #375670;
+  --art-soft: #2a4258;
+  --floor: #375670;
+}
+:root[data-time="night"] [data-sky][data-place="book-cafe"] {
+  --base: #3a2a30;
+  --surface: #5e444a;
+  --muted: #f7f3e6;
+  --art: #4b363d;
+  --art-soft: #4b363d;
+  --floor: #5e444a;
+}
+
+@custom-variant night (:root[data-time="night"] &);
 
 @theme inline {
   --font-sans: var(--font-pretendard), system-ui, sans-serif;
@@ -28,11 +193,43 @@
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-circle: var(--circle);
+  --color-wave: var(--wave);
+  --color-trail: var(--trail);
+  --color-dock: var(--dock);
+  --color-art: var(--art);
+  --color-art-soft: var(--art-soft);
+  --color-floor: var(--floor);
+  --color-lamp: var(--lamp, var(--art));
 }
 
-/* 시간대와 상관없는 색 */
-@theme {
+/* 시간대와 상관없는 색. 인라인 스타일에서도 쓰므로 모두 내보낸다. */
+@theme static {
   --color-accent: #f5d968;
+  --color-coal: #1e1e1e;
+  --color-cream: #faf4e6;
+  --color-sand: #f3ead8;
+  --color-dot: #f6f3eb;
+  --color-line: #d9d2c3;
+  --color-dash: #e6dac2;
+  --color-tag: #f1eee6;
+  --color-placeholder: #6b6455;
+  --color-off: #ddd7c9;
+  --color-off-ink: #5a5446;
+  --color-check-line: #8a8272;
+  --color-check-off: #b9b2a2;
+  --color-located: #23c173;
+  --color-good: #1f6b3f;
+  --color-bad: #b3261e;
+  --color-moon: #f5e5a8;
+  --color-star: #f7f3e6;
+  --color-outline: #a9be9a;
+  --color-kakao: #fee500;
+  --color-naver: #03c75a;
+
+  --color-paper-idle-light: #e4dcca;
+  --color-paper-idle: #cfc6b1;
+  --color-paper-idle-fold: #b0a791;
 
   --color-paper-sky-light: #c3d0f3;
   --color-paper-sky: #a9bbec;
@@ -52,6 +249,61 @@
   body {
     background-color: var(--base);
     color: var(--ink);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+
+  button:enabled {
+    cursor: pointer;
+  }
+}
+
+/* 쪽지의 줄. 줄 간격은 --line으로 정한다. */
+@utility paper-lines {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 calc(var(--line) - 1px),
+    rgb(30 30 30 / 0.12) calc(var(--line) - 1px) var(--line)
+  );
+}
+
+@theme {
+  --animate-bob: bob 5s ease-in-out infinite alternate;
+  --animate-arrive: arrive 1.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+  --animate-unfold: unfold 0.45s ease-out;
+  --animate-fold: fold 1.9s ease-in-out;
+  --animate-launch: launch 3.6s ease-in-out;
+  --animate-appear: appear 3.8s ease-out;
+  --animate-land: land 1.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  @keyframes bob {
+    to { transform: translateY(-5px); }
+  }
+  @keyframes arrive {
+    0% { transform: translate(230px, -250px) rotate(24deg) scale(0.35); }
+    65% { transform: translate(-14px, 14px) rotate(-8deg) scale(1.06); }
+  }
+  @keyframes unfold {
+    from { transform: translateY(30px) scale(0.6) rotate(-14deg); }
+  }
+  @keyframes fold {
+    0%, 22% { opacity: 1; transform: none; clip-path: polygon(0% 0%, 50% 0%, 100% 0%, 100% 100%, 0% 100%); }
+    48% { opacity: 1; transform: none; clip-path: polygon(0% 46%, 50% 0%, 100% 46%, 100% 100%, 0% 100%); }
+    78% { opacity: 1; transform: scale(0.8); clip-path: polygon(24% 88%, 50% 0%, 76% 88%, 56% 100%, 44% 100%); }
+    96% { opacity: 1; transform: scale(0.7) rotate(58deg); clip-path: polygon(24% 88%, 50% 0%, 76% 88%, 56% 100%, 44% 100%); }
+    100% { opacity: 0; transform: scale(0.7) rotate(58deg); clip-path: polygon(24% 88%, 50% 0%, 76% 88%, 56% 100%, 44% 100%); }
+  }
+  @keyframes launch {
+    0%, 49% { opacity: 0; transform: translate(-68px, 159px); }
+    52% { opacity: 1; transform: translate(-68px, 159px); }
+    62% { opacity: 1; transform: translate(-120px, 210px) rotate(6deg); }
+    86% { transform: translate(14px, -20px) rotate(-10deg); }
+  }
+  @keyframes appear {
+    0%, 84% { opacity: 0; }
+  }
+  @keyframes land {
+    from { transform: translate(-260px, 160px) rotate(-26deg) scale(0.5); }
   }
 }
 
