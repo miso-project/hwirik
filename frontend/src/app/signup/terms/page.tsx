@@ -1,26 +1,49 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { primaryButton } from "@/components/button-styles";
 import { FormScreen } from "@/components/form-screen";
 import { Icon } from "@/components/icon";
+import { ApiError } from "@/lib/api";
+import { recallNext, signUp } from "@/lib/auth";
 
+// id는 백엔드의 TermsType 이름과 같아야 한다.
 const TERMS = [
-  { id: "age", name: "만 14세 이상이에요", required: true, hasDetail: false },
-  { id: "service", name: "이용약관", required: true, hasDetail: true },
-  { id: "privacy", name: "개인정보 수집과 이용", required: true, hasDetail: true },
-  { id: "location", name: "위치정보 이용", required: true, hasDetail: true },
-  { id: "news", name: "내 비행기 소식 알림", required: false, hasDetail: false },
+  { id: "AGE", name: "만 14세 이상이에요", required: true, hasDetail: false },
+  { id: "SERVICE", name: "이용약관", required: true, hasDetail: true },
+  { id: "PRIVACY", name: "개인정보 수집과 이용", required: true, hasDetail: true },
+  { id: "LOCATION", name: "위치정보 이용", required: true, hasDetail: true },
+  { id: "NEWS", name: "내 비행기 소식 알림", required: false, hasDetail: false },
 ];
 
 export default function TermsPage() {
+  const router = useRouter();
   const [agreed, setAgreed] = useState<string[]>([]);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const all = agreed.length === TERMS.length;
   const ready = TERMS.every((term) => !term.required || agreed.includes(term.id));
 
   function toggle(id: string) {
     setAgreed(agreed.includes(id) ? agreed.filter((other) => other !== id) : [...agreed, id]);
+  }
+
+  async function submit() {
+    setSending(true);
+    setFailed(false);
+    try {
+      await signUp(agreed);
+      // 글쓰기처럼 하던 일이 있으면 그 화면으로, 없으면 가입 완료 화면으로 보낸다.
+      const next = recallNext();
+      router.replace(next === "/" ? "/signup/welcome" : next);
+    } catch (error) {
+      // 로그인이 풀렸거나 이미 가입했으면 로그인부터 다시 한다.
+      if (error instanceof ApiError && [401, 403].includes(error.status)) router.replace("/login");
+      else setFailed(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -70,15 +93,14 @@ export default function TermsPage() {
         위치는 근처 비행장을 찾을 때만 써요. 만 14세가 안 되면 아직 가입할 수 없어요.
       </p>
       <div className="mt-auto px-5 pb-6">
-        {ready ? (
-          <Link href="/signup/welcome" className={primaryButton}>
-            동의하고 시작하기
-          </Link>
-        ) : (
-          <button type="button" disabled className={`w-full ${primaryButton}`}>
-            동의하고 시작하기
-          </button>
+        {failed && (
+          <p role="alert" className="mb-3 text-center text-sm font-semibold">
+            가입하지 못했어요. 잠시 뒤 다시 눌러 주세요.
+          </p>
         )}
+        <button type="button" disabled={!ready || sending} onClick={submit} className={`w-full ${primaryButton}`}>
+          동의하고 시작하기
+        </button>
       </div>
     </FormScreen>
   );

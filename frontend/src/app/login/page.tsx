@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Circle, NightSky } from "@/components/backdrop";
 import { PaperPlane } from "@/components/paper-plane";
 import { Screen } from "@/components/screen";
+import { LoginError } from "./login-error";
+import { SocialButton } from "./social-button";
 
 // 모서리 12px은 카카오 로그인 디자인 가이드의 값이다. 나란히 놓이는 버튼도 같이 맞춘다.
 const BUTTON = "relative flex h-[58px] items-center justify-center rounded-xl text-[17px] font-bold";
@@ -46,20 +49,23 @@ export default function LoginPage() {
         </h1>
         <p className="text-[15px] leading-normal font-medium text-muted">로그인해도 비행기에는 이름이 안 보여요.</p>
       </div>
-      {/* 아직 인증이 없어 화면만 이어진다. 심볼은 공개 전에 각 회사의 공식 리소스로 바꾼다. */}
+      {/* 이메일은 아직 연결하지 않았다. 심볼은 공개 전에 각 회사의 공식 리소스로 바꾼다. */}
       <div className="relative flex flex-col gap-2.5 px-5 pt-6">
-        <Link href="/signup/terms" className={`${BUTTON} bg-kakao text-black/85`}>
+        <Suspense>
+          <LoginError />
+        </Suspense>
+        <SocialButton provider="kakao" className={`${BUTTON} bg-kakao text-black/85`}>
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className="absolute left-5 fill-black">
             <path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.7c-.1.4.3.7.6.4l4.3-2.9c.5.1.9.1 1.4.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z" />
           </svg>
           카카오 로그인
-        </Link>
-        <Link href="/signup/terms" className={`${BUTTON} bg-naver text-white`}>
+        </SocialButton>
+        <SocialButton provider="naver" className={`${BUTTON} bg-naver text-white`}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" className="absolute left-[22px] fill-white">
             <path d="M1.5 1.5h5l5 7.3V1.5h5v15h-5l-5-7.3v7.3h-5z" />
           </svg>
           네이버 로그인
-        </Link>
+        </SocialButton>
         <Link href="/login/email" className={`${BUTTON} bg-white text-coal inset-ring-[1.5px] inset-ring-line`}>
           이메일로 로그인
         </Link>

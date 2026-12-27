@@ -30,4 +30,8 @@ public class Member {
         this.providerUserId = providerUserId;
         this.createdAt = createdAt;
     }
+
+    public Long getId() {
+        return id;
+    }
 }

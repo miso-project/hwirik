@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
 import org.springframework.validation.method.ParameterValidationResult;
@@ -53,6 +55,30 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 			ex.getBody().setProperty("errors", errors);
 		}
 		return handleExceptionInternal(ex, null, headers, status, request);
+	}
+
+	/**
+	 * 로그인하지 않은 요청을 401로 응답한다. 화면은 401을 받으면 로그인 화면으로 보낸다.
+	 */
+	@ExceptionHandler(AuthenticationException.class)
+	ResponseEntity<Object> handleAuthentication(AuthenticationException ex, WebRequest request) {
+		return handleSecurity(ex, HttpStatus.UNAUTHORIZED, "로그인이 필요합니다", request);
+	}
+
+	/**
+	 * 로그인은 했지만 권한이 없거나, CSRF 토큰이 맞지 않는 요청을 403으로 응답한다.
+	 */
+	@ExceptionHandler(AccessDeniedException.class)
+	ResponseEntity<Object> handleAccessDenied(AccessDeniedException ex, WebRequest request) {
+		return handleSecurity(ex, HttpStatus.FORBIDDEN, "권한이 없습니다", request);
+	}
+
+	/**
+	 * 인증 예외의 메시지는 내부 내용이라 내보내지 않고, 고정된 문구로 응답한다.
+	 */
+	private ResponseEntity<Object> handleSecurity(Exception ex, HttpStatus status, String detail, WebRequest request) {
+		return handleExceptionInternal(ex, ProblemDetail.forStatusAndDetail(status, detail), new HttpHeaders(), status,
+				request);
 	}
 
 	/**

@@ -38,3 +38,20 @@ test("ProblemDetail이 아닌 실패도 ApiError로 바꾼다", async (t) => {
   respondWith(t, new Response("Internal Server Error", { status: 500 }));
   await assert.rejects(api("/api/test"), { name: "ApiError", status: 500, message: "HTTP 500", errors: [] });
 });
+
+test("값을 바꾸는 요청에만 CSRF 토큰을 헤더로 보낸다", async (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 204 }));
+  Object.defineProperty(globalThis, "document", {
+    value: { cookie: "other=1; XSRF-TOKEN=token-1" },
+    configurable: true,
+  });
+  t.after(() => Reflect.deleteProperty(globalThis, "document"));
+
+  await api("/api/test");
+  await api("/api/test", { method: "POST", headers: { "Content-Type": "application/json" } });
+
+  const [get, post] = fetchMock.mock.calls.map((call) => new Headers(call.arguments[1]?.headers));
+  assert.equal(get.get("X-XSRF-TOKEN"), null);
+  assert.equal(post.get("X-XSRF-TOKEN"), "token-1");
+  assert.equal(post.get("Content-Type"), "application/json");
+});

@@ -1,1 +1,10 @@
 # 테스트 전용 설정. DB 접속 정보는 TestcontainersConfiguration이 제공하므로 여기에 적지 않는다.
+KAKAO_CLIENT_ID: test-client-id
+KAKAO_CLIENT_SECRET: test-client-secret
+NAVER_CLIENT_ID: test-client-id
+NAVER_CLIENT_SECRET: test-client-secret
+
+spring:
+  autoconfigure:
+    # @WebMvcTest에서 보안 설정 없이 이것만 켜져 실패한다. 실제로는 SecurityConfig가 대신하므로 쓰이지 않는다.
+    exclude: org.springframework.boot.security.oauth2.client.autoconfigure.servlet.OAuth2ClientWebSecurityAutoConfiguration

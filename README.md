@@ -35,6 +35,8 @@ Copy-Item .env.example .env
 
 `DB_PASSWORD`를 원하는 값으로 바꾼다. `$`, `#`, `\`, 따옴표는 Compose와 Spring Boot가 다르게 해석할 수 있으므로 쓰지 않는다.
 
+`KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`은 카카오 개발자 사이트의 REST API 키와 클라이언트 시크릿이다. 리다이렉트 URI로 `http://localhost:3000/api/login/oauth2/code/kakao`를 등록한다. `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`은 네이버 개발자 센터의 값이고, Callback URL은 `http://localhost:3000/api/login/oauth2/code/naver`다. 로그인하려면 백엔드 주소가 아니라 <http://localhost:3000>으로 접속한다.
+
 ### 2. DB 실행 (macOS, Windows 공통)
 
 ```bash
@@ -61,7 +63,7 @@ cd backend
 
 IDE에서 실행할 때는 `HwirikApplication`의 활성 프로필을 `local`로 지정한다. 작업 디렉터리는 레포 루트나 `backend/`여야 `.env`를 찾는다.
 
-마이그레이션 파일이 아직 없어서 `No migrations found` 경고가 나오는데, 정상이다.
+`Could not resolve placeholder`가 나오면 `.env`에 그 이름의 값이 없는 것이다.
 
 ### 4. 프론트엔드 실행 (macOS, Windows 공통)
 
